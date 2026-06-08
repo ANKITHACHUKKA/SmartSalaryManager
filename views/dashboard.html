@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div id="nav"></div>
+
+<h1>📊 Financial Dashboard</h1>
+
+<div class="container">
+
+<div class="card">
+<h3>Salary</h3>
+<p>₹<span id="salary">0</span></p>
+</div>
+
+<div class="card">
+<h3>Expenses</h3>
+<p>₹<span id="expenses">0</span></p>
+</div>
+
+<div class="card">
+<h3>Balance</h3>
+<p>₹<span id="balance">0</span></p>
+</div>
+
+</div>
+
+<div class="container">
+    <div class="card" style="width:600px">
+        <h3>Expense Analytics</h3>
+        <canvas id="chart"></canvas>
+    </div>
+</div>
+
+<script>
+fetch("/navbar.html")
+.then(r=>r.text())
+.then(d=>document.getElementById("nav").innerHTML=d);
+
+async function load(){
+
+const res = await fetch("/dashboard/data");
+const data = await res.json();
+
+document.getElementById("salary").innerText = data.salary;
+document.getElementById("expenses").innerText = data.expenses;
+document.getElementById("balance").innerText = data.balance;
+
+const c = await fetch("/expense/category");
+const chart = await c.json();
+
+new Chart(document.getElementById("chart"),{
+type:"doughnut",
+data:{
+labels:chart.map(x=>x.category),
+datasets:[{
+data:chart.map(x=>x.total),
+borderWidth:1
+}]
+}
+});
+}
+
+load();
+</script>
+
+</body>
+</html>

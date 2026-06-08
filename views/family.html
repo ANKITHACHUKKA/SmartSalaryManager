@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div id="nav"></div>
+
+<h1>👨‍👩‍👧 Family Expense Planner</h1>
+
+<div class="container">
+
+    <!-- INPUT CARD -->
+    <div class="card">
+        <h3>Add Family Budget</h3>
+
+        <input id="members" placeholder="Family Members"><br><br>
+        <input id="income" placeholder="Total Income"><br><br>
+
+        <button onclick="calculate()">Calculate</button>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="card" id="result">
+        <h3>Result</h3>
+        <p>Enter details to calculate</p>
+    </div>
+
+</div>
+
+<script>
+
+/* NAVBAR */
+fetch("/navbar.html")
+.then(r=>r.text())
+.then(d=>document.getElementById("nav").innerHTML=d);
+
+/* CALCULATION */
+async function calculate(){
+
+const members = document.getElementById("members").value;
+const income = document.getElementById("income").value;
+
+if(!members || !income){
+alert("Enter all fields");
+return;
+}
+
+const res = await fetch("/family/add", {
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify({
+members_count: members,
+total_income: income
+})
+});
+
+const data = await res.json();
+
+document.getElementById("result").innerHTML = `
+    <h3>💰 Family Budget Result</h3>
+    <p>Total Income: ₹${data.total_income}</p>
+    <p>Members: ${data.members_count}</p>
+    <p><b>Per Member Share: ₹${data.per_member}</b></p>
+`;
+
+}
+
+</script>
+
+</body>
+</html>

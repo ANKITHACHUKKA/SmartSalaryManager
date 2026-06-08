@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div id="nav"></div>
+
+<h1>Goals</h1>
+
+<div class="card">
+<pre id="goals">Loading...</pre>
+</div>
+
+<script>
+
+fetch("/navbar.html")
+.then(r=>r.text())
+.then(d=>document.getElementById("nav").innerHTML=d);
+
+async function load(){
+
+const res = await fetch("/goals");
+const data = await res.json();
+
+document.getElementById("goals").innerText =
+JSON.stringify(data,null,2);
+}
+
+load();
+
+</script>
+
+</body>
+</html>

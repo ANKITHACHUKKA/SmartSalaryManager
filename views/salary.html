@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div id="nav"></div>
+
+<h1>Salary</h1>
+
+<div class="card">
+
+<form action="/salary" method="POST">
+
+<input name="salary_amount" placeholder="Salary"><br><br>
+<input name="salary_month" placeholder="Month"><br><br>
+
+<button type="submit">Save</button>
+
+</form>
+
+</div>
+
+<script>
+fetch("/navbar.html")
+.then(r=>r.text())
+.then(d=>document.getElementById("nav").innerHTML=d);
+</script>
+
+</body>
+</html>

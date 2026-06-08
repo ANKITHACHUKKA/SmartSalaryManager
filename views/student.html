@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div id="nav"></div>
+
+<h1>🎓 Student Pocket Money Planner</h1>
+
+<div class="container">
+
+    <!-- INPUT CARD -->
+    <div class="card">
+        <h3>Enter Pocket Money</h3>
+
+        <input id="money" placeholder="Pocket Money"><br><br>
+
+        <button onclick="calculate()">Split Money</button>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="card" id="result">
+        <h3>Result</h3>
+        <p>Enter pocket money to see breakdown</p>
+    </div>
+
+</div>
+
+<script>
+
+/* NAVBAR */
+fetch("/navbar.html")
+.then(r=>r.text())
+.then(d=>document.getElementById("nav").innerHTML=d);
+
+/* CALCULATE SPLIT */
+async function calculate(){
+
+const pocket_money = document.getElementById("money").value;
+
+if(!pocket_money){
+alert("Enter pocket money");
+return;
+}
+
+const res = await fetch("/student/pocket", {
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body: JSON.stringify({ pocket_money })
+});
+
+const data = await res.json();
+
+document.getElementById("result").innerHTML = `
+    <h3>💰 Pocket Money Breakdown</h3>
+
+    <p>Total: ₹${data.pocket_money}</p>
+
+    <p>🍽 Food: ₹${data.food}</p>
+    <p>🚕 Travel: ₹${data.travel}</p>
+    <p>🎉 Entertainment: ₹${data.entertainment}</p>
+    <p>💰 Savings: ₹${data.savings}</p>
+
+    <hr>
+
+    <b>Total Saved Planning System Active ✔</b>
+`;
+
+}
+
+</script>
+
+</body>
+</html>

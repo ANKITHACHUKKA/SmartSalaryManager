@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<div id="nav"></div>
+
+<h1>Expenses</h1>
+
+<div class="card">
+
+<form action="/expense" method="POST">
+
+<input name="expense_name" placeholder="Name"><br><br>
+<input name="amount" placeholder="Amount"><br><br>
+<input name="category" placeholder="Category"><br><br>
+<input name="type" placeholder="family/student"><br><br>
+
+<button>Add Expense</button>
+
+</form>
+
+</div>
+
+<script>
+fetch("/navbar.html")
+.then(r=>r.text())
+.then(d=>document.getElementById("nav").innerHTML=d);
+</script>
+
+</body>
+</html>
